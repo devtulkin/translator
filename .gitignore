@@ -1,0 +1,17 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+.env
+venv/
+.env.local
+
+# Django specific
+staticfiles/
+media/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
