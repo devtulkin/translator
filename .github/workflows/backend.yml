@@ -1,0 +1,45 @@
+name: Backend CI
+
+on:
+  push:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pip install "poetry==1.8.3"
+
+      - name: Install dependencies
+        working-directory: backend
+        run: poetry install
+
+      - name: Run linters
+        working-directory: backend
+        run: |
+          poetry run black --check .
+          poetry run isort --check-only .
+
+      - name: Run mypy
+        working-directory: backend
+        run: poetry run mypy .
+
+      - name: Run pytest
+        working-directory: backend
+        run: poetry run pytest

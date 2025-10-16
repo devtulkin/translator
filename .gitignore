@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.log
+*.sqlite3
+.mypy_cache/
+.pytest_cache/
+.profile
+
+# Virtual environments
+.env
+.env.*
+!.env.example
+!.env.local.example
+!.env.docker
+.venv/
+venv/
+
+# Django
+staticfiles/
+media/
+
+# Node
+node_modules/
+.npm/
+.next/
+out/
+dist/
+coverage/
+pm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+
+# Docker
+**/docker-data/

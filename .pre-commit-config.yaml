@@ -1,0 +1,73 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+
+  - repo: local
+    hooks:
+      - id: backend-black
+        name: backend black
+        entry: bash
+        args:
+          - -c
+          - "cd backend && poetry run black --check ."
+        language: system
+        pass_filenames: false
+        files: ^backend/
+      - id: backend-isort
+        name: backend isort
+        entry: bash
+        args:
+          - -c
+          - "cd backend && poetry run isort --check-only ."
+        language: system
+        pass_filenames: false
+        files: ^backend/
+      - id: backend-mypy
+        name: backend mypy
+        entry: bash
+        args:
+          - -c
+          - "cd backend && poetry run mypy ."
+        language: system
+        pass_filenames: false
+        files: ^backend/
+      - id: backend-pytest
+        name: backend pytest
+        entry: bash
+        args:
+          - -c
+          - "cd backend && poetry run pytest"
+        language: system
+        pass_filenames: false
+        files: ^backend/
+      - id: frontend-prettier
+        name: frontend prettier
+        entry: bash
+        args:
+          - -c
+          - "cd frontend && npm run format"
+        language: system
+        pass_filenames: false
+        files: ^frontend/
+      - id: frontend-eslint
+        name: frontend eslint
+        entry: bash
+        args:
+          - -c
+          - "cd frontend && npm run lint"
+        language: system
+        pass_filenames: false
+        files: ^frontend/
+      - id: frontend-tests
+        name: frontend tests
+        entry: bash
+        args:
+          - -c
+          - "cd frontend && npm run test"
+        language: system
+        pass_filenames: false
+        files: ^frontend/

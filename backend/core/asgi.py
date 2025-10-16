@@ -1,0 +1,10 @@
+"""ASGI config for the Zakovat backend."""
+
+import os
+from typing import Any
+
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings")
+
+application: Any = get_asgi_application()
