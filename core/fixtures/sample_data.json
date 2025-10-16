@@ -1,0 +1,202 @@
+[
+  {
+    "model": "core.user",
+    "pk": 1,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "email": "captain@example.com",
+      "display_name": "Captain Sample",
+      "first_name": "Captain",
+      "last_name": "Sample",
+      "pronouns": "they/them",
+      "phone_number": "123-456-7890",
+      "date_of_birth": null,
+      "city": "Sample City",
+      "country": "Sample Country",
+      "bio": "Captain of the sample team.",
+      "role": "captain",
+      "is_email_public": true,
+      "is_phone_public": false,
+      "is_pronouns_public": true,
+      "is_location_public": true,
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": 2,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "email": "organizer@example.com",
+      "display_name": "Organizer Sample",
+      "first_name": "Paula",
+      "last_name": "Organizer",
+      "pronouns": "she/her",
+      "phone_number": "123-555-0192",
+      "date_of_birth": null,
+      "city": "Sample City",
+      "country": "Sample Country",
+      "bio": "Tournament organizer for fixtures.",
+      "role": "organizer",
+      "is_email_public": true,
+      "is_phone_public": false,
+      "is_pronouns_public": true,
+      "is_location_public": true,
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.user",
+    "pk": 3,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": true,
+      "email": "admin@example.com",
+      "display_name": "Admin Sample",
+      "first_name": "Alex",
+      "last_name": "Admin",
+      "pronouns": "he/him",
+      "phone_number": "321-654-0987",
+      "date_of_birth": null,
+      "city": "Sample City",
+      "country": "Sample Country",
+      "bio": "Site administrator for fixtures.",
+      "role": "admin",
+      "is_email_public": false,
+      "is_phone_public": false,
+      "is_pronouns_public": false,
+      "is_location_public": false,
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "core.venue",
+    "pk": 1,
+    "fields": {
+      "name": "Sample Arena",
+      "slug": "sample-arena",
+      "address_line": "1 Example Way",
+      "city": "Sample City",
+      "state": "Sample State",
+      "country": "Sample Country",
+      "postal_code": "00000",
+      "capacity": 250,
+      "indoor": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.club",
+    "pk": 1,
+    "fields": {
+      "name": "Sample Club",
+      "slug": "sample-club",
+      "description": "Club used for fixture data.",
+      "founded_on": "2020-01-01",
+      "city": "Sample City",
+      "country": "Sample Country",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "home_venue": 1,
+      "primary_contact": 2
+    }
+  },
+  {
+    "model": "core.team",
+    "pk": 1,
+    "fields": {
+      "name": "Sample Team",
+      "slug": "sample-team",
+      "founded_on": "2021-01-01",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "captain": 1,
+      "coach": 3,
+      "club": 1,
+      "home_venue": 1
+    }
+  },
+  {
+    "model": "core.teammembership",
+    "pk": 1,
+    "fields": {
+      "team": 1,
+      "user": 1,
+      "role": "captain",
+      "is_captain": true,
+      "is_active": true,
+      "joined_at": "2021-01-01",
+      "left_at": null,
+      "notes": "Initial team captain",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.tournament",
+    "pk": 1,
+    "fields": {
+      "name": "Sample Tournament",
+      "slug": "sample-tournament",
+      "start_date": "2024-06-01",
+      "end_date": "2024-06-03",
+      "application_deadline": "2024-05-15",
+      "capacity": 16,
+      "description": "Sample tournament for fixtures.",
+      "status": "planned",
+      "is_public": true,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "club": 1,
+      "organizer": 2,
+      "venue": 1
+    }
+  },
+  {
+    "model": "core.tournamentapplication",
+    "pk": 1,
+    "fields": {
+      "tournament": 1,
+      "team": 1,
+      "submitted_by": 1,
+      "submitted_at": "2024-03-01T00:00:00Z",
+      "status": "approved",
+      "reviewed_by": 2,
+      "reviewed_at": "2024-03-05T00:00:00Z",
+      "notes": "Approved for participation"
+    }
+  },
+  {
+    "model": "core.tournamentresult",
+    "pk": 1,
+    "fields": {
+      "tournament": 1,
+      "team": 1,
+      "placement": 1,
+      "points": 10,
+      "notes": "Champions",
+      "recorded_at": "2024-06-03T00:00:00Z"
+    }
+  }
+]
